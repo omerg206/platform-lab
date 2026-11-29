@@ -9,4 +9,5 @@ jobs:
       - uses: hashicorp/setup-terraform@v4
         with: { terraform_version: "1.5.7" }   # same as the laptop, so fmt agrees
       - run: terraform fmt -check -recursive
-      - run: terraform -chdir=tf/vpc init -backend=false -input=false && terraform -chdir=tf/vpc validate
+      - if: hashFiles('tf/vpc/*.tf') != ''   # skip until the VPC code lands
+        run: terraform -chdir=tf/vpc init -backend=false -input=false && terraform -chdir=tf/vpc validate

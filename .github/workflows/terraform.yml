@@ -1,0 +1,12 @@
+name: terraform
+on: { pull_request: { branches: [main] } }
+permissions: { contents: read }
+jobs:
+  terraform-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with: { terraform_version: "1.5.7" }   # same as the laptop, so fmt agrees
+      - run: terraform fmt -check -recursive
+      - run: terraform -chdir=tf/vpc init -backend=false -input=false && terraform -chdir=tf/vpc validate

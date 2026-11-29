@@ -33,7 +33,7 @@ provider "aws" {
 }
 
 resource "aws_vpc" "lab" {
-  cidr_block = "10.20.0.0/16"
+  cidr_block           = "10.20.0.0/16"
   enable_dns_hostnames = true
 }
 

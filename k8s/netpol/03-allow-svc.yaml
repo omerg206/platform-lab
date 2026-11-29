@@ -1,0 +1,20 @@
+# Step 3: allow the client pod to reach the echo pods on their container port.
+# Note: the port is the POD port (8080), not the Service port (80): policy is checked after kube-proxy's DNAT.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-client-to-echo
+  namespace: lab
+spec:
+  podSelector:
+    matchLabels:
+      app: client
+  policyTypes: [Egress]
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: echo
+    ports:
+    - protocol: TCP
+      port: 8080

@@ -1,0 +1,9 @@
+# Step 1: default-deny egress for every pod in namespace lab. No rules = nothing allowed out, DNS included.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-egress
+  namespace: lab
+spec:
+  podSelector: {}
+  policyTypes: [Egress]
